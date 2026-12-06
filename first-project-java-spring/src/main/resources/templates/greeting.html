@@ -1,0 +1,14 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My first Spring page</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+</head>
+<body>
+<p th:text="'Hello, ' + ${name} + '!'" />
+<p>
+    Hello Vistula. This is a page using spring and thymeleaf
+</p>
+<img th:src="@{/images/vistula.png}" width="600" height="600"/>
+</body>
+</html>
