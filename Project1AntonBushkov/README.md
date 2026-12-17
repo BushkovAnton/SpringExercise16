@@ -24,6 +24,6 @@ Controller with @ResponseBody
 ![Controller](screenshots/1-controller.png)
 
 Thymeleaf page about the BMW E63
-![Greeting page](screenshots/2-greeting-page.png)
+![Greeting page](screenshots/2-bmw-e63-page.png)
 
 The BMW E63 photo is from Wikimedia Commons ("2008 BMW 650i (E63 MY08) coupe (2015-07-16) 01.jpg"), public domain.
