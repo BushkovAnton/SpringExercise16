@@ -8,15 +8,15 @@ What is inside:
 
 HelloController with two methods:
 "/" - has @ResponseBody, so the text "Hello Vistula. This task uses spring controller" goes straight to the browser
-"/greeting" - puts the name from the link into the Model and returns the greeting.html Thymeleaf template
+"/greeting" - puts the name parameter (default "BMW E63") into the Model and returns the greeting.html Thymeleaf template
 
-greeting.html shows "Hello, <name>!", a short text about the BMW E63 and a photo of the car from static/images.
+greeting.html shows the name from the Model as a title, a short description of the BMW E63 and a photo of the car from static/images.
 
 Starting the project:
 
 Run Project1AntonBushkovApplication in IntelliJ and open:
 localhost:8080
-localhost:8080/greeting?name=BMW E63 (without name it says "Hello, World!")
+localhost:8080/greeting
 
 Screenshots:
 

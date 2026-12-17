@@ -5,12 +5,16 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 </head>
 <body>
-<p th:text="'Hello, ' + ${name} + '!'" />
+<h2 th:text="${name}" />
 <p>
-    This is a page about the BMW E63 using spring and thymeleaf
+    The BMW E63 is the second generation of the BMW 6 Series. It is a two door coupe that was made from 2003 to 2010.
 </p>
 <p>
-    The E63 is the BMW 6 Series coupe made from 2003 to 2010. The car on the photo is a 650i with a 4.8 litre V8.
+    The car on the photo is a 650i. It has a 4.8 litre V8 engine with 367 hp and rear wheel drive.
+    There was also a convertible version called E64 and a sport version, the M6 with a V10 engine.
+</p>
+<p>
+    This page is made with spring and thymeleaf.
 </p>
 <img th:src="@{/images/bmw-e63.jpg}" width="800" alt="BMW E63"/>
 </body>
