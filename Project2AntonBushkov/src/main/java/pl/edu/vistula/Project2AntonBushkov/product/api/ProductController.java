@@ -3,7 +3,14 @@ package pl.edu.vistula.Project2AntonBushkov.product.api;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 import pl.edu.vistula.Project2AntonBushkov.product.api.request.ProductRequest;
 import pl.edu.vistula.Project2AntonBushkov.product.api.request.UpdateProductRequest;
 import pl.edu.vistula.Project2AntonBushkov.product.api.response.ProductResponse;
@@ -15,44 +22,40 @@ import java.util.List;
 @RequestMapping("/api/v1/products")
 public class ProductController {
 
-    private final ProductService productService;
+    private final ProductService service;
 
-    public ProductController(ProductService productService) {
-        this.productService = productService;
+    public ProductController(ProductService service) {
+        this.service = service;
     }
 
+    @Operation(summary = "Add a new product")
     @PostMapping
-    @Operation(summary = "Create product")
-    public ResponseEntity<ProductResponse> create(@RequestBody ProductRequest productRequest) {
-        ProductResponse productResponse = productService.create(productRequest);
-        return new ResponseEntity<>(productResponse, HttpStatus.CREATED);
+    public ResponseEntity<ProductResponse> createProduct(@RequestBody ProductRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(request));
     }
 
+    @Operation(summary = "Get one product by id")
     @GetMapping("/{id}")
-    @Operation(summary = "Find product by id")
-    public ResponseEntity<ProductResponse> find(@PathVariable Long id) {
-        ProductResponse productResponse = productService.find(id);
-        return ResponseEntity.status(HttpStatus.OK).body(productResponse);
+    public ResponseEntity<ProductResponse> getProduct(@PathVariable Long id) {
+        return ResponseEntity.ok(service.find(id));
     }
 
-    @PutMapping("/{id}")
-    @Operation(summary = "Update product")
-    public ResponseEntity<ProductResponse> update(@PathVariable Long id, @RequestBody UpdateProductRequest updateProductRequest) {
-        ProductResponse productResponse = productService.update(id, updateProductRequest);
-        return ResponseEntity.status(HttpStatus.OK).body(productResponse);
-    }
-
+    @Operation(summary = "Get all products")
     @GetMapping
-    @Operation(summary = "Find all products")
-    public ResponseEntity<List<ProductResponse>> findAll() {
-        List<ProductResponse> productResponses = productService.findAll();
-        return ResponseEntity.status(HttpStatus.OK).body(productResponses);
+    public ResponseEntity<List<ProductResponse>> getAllProducts() {
+        return ResponseEntity.ok(service.findAll());
     }
 
+    @Operation(summary = "Change product name")
+    @PutMapping("/{id}")
+    public ResponseEntity<ProductResponse> updateProduct(@PathVariable Long id, @RequestBody UpdateProductRequest request) {
+        return ResponseEntity.ok(service.update(id, request));
+    }
+
+    @Operation(summary = "Remove product")
     @DeleteMapping("/{id}")
-    @Operation(summary = "Delete product")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        productService.delete(id);
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+    public ResponseEntity<Void> deleteProduct(@PathVariable Long id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }

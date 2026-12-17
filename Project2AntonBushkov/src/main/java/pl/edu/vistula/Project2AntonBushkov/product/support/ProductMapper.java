@@ -9,16 +9,15 @@ import pl.edu.vistula.Project2AntonBushkov.product.domain.Product;
 @Component
 public class ProductMapper {
 
-    public Product toProduct(ProductRequest productRequest) {
-        return new Product(productRequest.getName());
+    public Product toProduct(ProductRequest request) {
+        return new Product(request.getName());
     }
 
-    public Product toProduct(Product product, UpdateProductRequest updateProductRequest) {
-        product.setName(updateProductRequest.getName());
-        return product;
+    public void updateProduct(Product product, UpdateProductRequest request) {
+        product.setName(request.getName());
     }
 
-    public ProductResponse toProductResponse(Product product) {
+    public ProductResponse toResponse(Product product) {
         return new ProductResponse(product.getId(), product.getName());
     }
 }

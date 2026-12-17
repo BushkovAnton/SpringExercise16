@@ -1,28 +1,27 @@
 Project1AntonBushkov
 
-My first Spring Boot application (Exercise 16, Task 1).
+Exercise 16, Task 1. My first Spring Boot project.
 
-It uses Spring Web, Thymeleaf and Lombok.
+Technologies: Java 21, Spring Boot, Spring Web, Thymeleaf, Lombok.
 
-Pages:
+What is inside:
 
-GET / - returns a text straight from the controller (@ResponseBody)
+HelloController with two methods:
+"/" - has @ResponseBody, so the text "Hello Vistula. This task uses spring controller" goes straight to the browser
+"/greeting" - puts the name from the link into the Model and returns the greeting.html Thymeleaf template
 
-GET /greeting?name=Vistula - returns the greeting.html view with the name from the link and the Vistula logo
+greeting.html shows "Hello, <name>!", a short text and the Vistula logo from static/images.
 
-How to run:
+Starting the project:
 
-Run Project1AntonBushkovApplication and open:
-
+Run Project1AntonBushkovApplication in IntelliJ and open:
 localhost:8080
-
-localhost:8080/greeting?name=Vistula
-
-What @ResponseBody does:
-
-HelloController is a @Controller, so a returned String is normally the name of a view. With @ResponseBody the String is sent directly in the HTTP response, which is why / shows plain text and /greeting shows the HTML page.
+localhost:8080/greeting?name=Vistula (without name it says "Hello, World!")
 
 Screenshots:
 
-![Hello](screenshots/hello.png)
-![Greeting](screenshots/greeting.png)
+Controller with @ResponseBody
+![Controller](screenshots/1-controller.png)
+
+Thymeleaf page
+![Greeting page](screenshots/2-greeting-page.png)

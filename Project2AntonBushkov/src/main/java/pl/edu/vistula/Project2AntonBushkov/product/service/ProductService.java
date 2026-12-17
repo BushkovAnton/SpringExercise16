@@ -6,45 +6,51 @@ import pl.edu.vistula.Project2AntonBushkov.product.api.request.UpdateProductRequ
 import pl.edu.vistula.Project2AntonBushkov.product.api.response.ProductResponse;
 import pl.edu.vistula.Project2AntonBushkov.product.domain.Product;
 import pl.edu.vistula.Project2AntonBushkov.product.repository.ProductRepository;
-import pl.edu.vistula.Project2AntonBushkov.product.support.ProductExceptionSupplier;
 import pl.edu.vistula.Project2AntonBushkov.product.support.ProductMapper;
 
 import java.util.List;
 
+import static pl.edu.vistula.Project2AntonBushkov.product.support.ProductExceptionSupplier.productNotFound;
+
 @Service
 public class ProductService {
 
-    private final ProductRepository productRepository;
-    private final ProductMapper productMapper;
+    private final ProductRepository repository;
+    private final ProductMapper mapper;
 
-    public ProductService(ProductRepository productRepository, ProductMapper productMapper) {
-        this.productRepository = productRepository;
-        this.productMapper = productMapper;
+    public ProductService(ProductRepository repository, ProductMapper mapper) {
+        this.repository = repository;
+        this.mapper = mapper;
     }
 
-    public ProductResponse create(ProductRequest productRequest) {
-        Product product = productRepository.save(productMapper.toProduct(productRequest));
-        return productMapper.toProductResponse(product);
+    public ProductResponse create(ProductRequest request) {
+        Product saved = repository.save(mapper.toProduct(request));
+        return mapper.toResponse(saved);
     }
 
     public ProductResponse find(Long id) {
-        Product product = productRepository.findById(id).orElseThrow(ProductExceptionSupplier.productNotFound(id));
-        return productMapper.toProductResponse(product);
-    }
-
-    public ProductResponse update(Long id, UpdateProductRequest updateProductRequest) {
-        Product product = productRepository.findById(id).orElseThrow(
-                ProductExceptionSupplier.productNotFound(id));
-        productRepository.save(productMapper.toProduct(product, updateProductRequest));
-        return productMapper.toProductResponse(product);
+        return mapper.toResponse(getProductOrThrow(id));
     }
 
     public List<ProductResponse> findAll() {
-        return productRepository.findAll().stream().map(productMapper::toProductResponse).toList();
+        return repository.findAll()
+                .stream()
+                .map(mapper::toResponse)
+                .toList();
+    }
+
+    public ProductResponse update(Long id, UpdateProductRequest request) {
+        Product product = getProductOrThrow(id);
+        mapper.updateProduct(product, request);
+        return mapper.toResponse(repository.save(product));
     }
 
     public void delete(Long id) {
-        Product product = productRepository.findById(id).orElseThrow(ProductExceptionSupplier.productNotFound(id));
-        productRepository.deleteById(product.getId());
+        Product product = getProductOrThrow(id);
+        repository.delete(product);
+    }
+
+    private Product getProductOrThrow(Long id) {
+        return repository.findById(id).orElseThrow(productNotFound(id));
     }
 }
