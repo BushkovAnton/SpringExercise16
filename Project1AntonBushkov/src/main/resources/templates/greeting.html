@@ -1,14 +1,17 @@
 <!DOCTYPE HTML>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>My first Spring page</title>
+    <title>BMW E63 - my first Spring page</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 </head>
 <body>
 <p th:text="'Hello, ' + ${name} + '!'" />
 <p>
-    Hello Vistula. This is a page using spring and thymeleaf
+    This is a page about the BMW E63 using spring and thymeleaf
 </p>
-<img th:src="@{/images/vistula.png}" width="600" height="600"/>
+<p>
+    The E63 is the BMW 6 Series coupe made from 2003 to 2010. The car on the photo is a 650i with a 4.8 litre V8.
+</p>
+<img th:src="@{/images/bmw-e63.jpg}" width="800" alt="BMW E63"/>
 </body>
 </html>
